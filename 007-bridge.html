@@ -6,7 +6,7 @@
 <script>
 const out = document.getElementById('out');
 const lines = [];
-const show = () => { out.textContent = lines.join(' | '); };
+const show = () => { out.textContent = lines.join(' | '); document.title = lines.join(' | '); };
 window.__BRIDGE_CALLBACK = p => { lines.push('cb:' + p); show(); };
 lines.push('mH:' + typeof messageHandlers);
 lines.push('design:' + typeof eatsDesignHandler);
