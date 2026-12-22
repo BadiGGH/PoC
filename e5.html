@@ -1,0 +1,15 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e5 firing</title>
+<body style="font:20px monospace">
+<h1 id="out">firing…</h1>
+<script>
+try {
+  messageHandlers.schemeAction('{"url":"eats://rocketpayWebView?url=https%3A%2F%2Fbadiggh.github.io%2FPoC%2Fbridge4.html"}');
+  document.title = 'fired';
+  document.getElementById('out').textContent = 'fired';
+} catch (e) {
+  document.title = 'err:' + e;
+  document.getElementById('out').textContent = 'err:' + e;
+}
+</script>
