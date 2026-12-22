@@ -1,0 +1,8 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>b2</title>
+<body style="font:20px monospace">
+<script>
+const names = ['messageHandlers','eatsDesignHandler','eatsWebTrackingHandlers','eatsWebEventHandlers','CoupangAppTracking','CoupangAppUtil','eatsUploadImageHandlers','couponClaimHandlers'];
+document.title = names.map(n => n + ':' + typeof window[n]).join(' ');
+</script>
