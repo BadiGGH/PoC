@@ -1,0 +1,13 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e3 firing</title>
+<body style="font:20px monospace">
+<h1 id="out">firing…</h1>
+<script>
+try {
+  location.href = 'intent://x/#Intent;scheme=https;component=com.coupang.mobile.eats/com.coupang.mobile.user.mvvm.loyalty.presentation.view.LoyaltyBenefitInfoActivity;S.url=https%3A%2F%2Fbadiggh.github.io%2FPoC%2Fbridge3.html;end';
+  document.getElementById('out').textContent = 'navigated';
+} catch (e) {
+  document.getElementById('out').textContent = 'err:' + e;
+}
+</script>
