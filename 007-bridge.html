@@ -1,0 +1,22 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>007 bridge PoC</title>
+<body style="font:26px/1.45 monospace;padding:16px">
+<h1>007 bridge PoC</h1>
+<pre id="out">loading…</pre>
+<script>
+const out = document.getElementById('out');
+window.__BRIDGE_CALLBACK = p => { out.textContent += '\ncallback: ' + p; };
+out.textContent =
+  'messageHandlers: ' + typeof messageHandlers +
+  '\neatsDesignHandler: ' + typeof eatsDesignHandler +
+  '\nCoupangAppTracking: ' + typeof CoupangAppTracking;
+setTimeout(() => {
+  try {
+    messageHandlers.deviceStatus('{"callback":"x"}');
+    out.textContent += '\ndeviceStatus() called';
+  } catch (e) {
+    out.textContent += '\nerror: ' + e;
+  }
+}, 600);
+</script>
