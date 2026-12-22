@@ -2,21 +2,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>007 bridge PoC</title>
 <body style="font:26px/1.45 monospace;padding:16px">
-<h1>007 bridge PoC</h1>
-<pre id="out">loading…</pre>
+<h1 id="out">loading…</h1>
 <script>
 const out = document.getElementById('out');
-window.__BRIDGE_CALLBACK = p => { out.textContent += '\ncallback: ' + p; };
-out.textContent =
-  'messageHandlers: ' + typeof messageHandlers +
-  '\neatsDesignHandler: ' + typeof eatsDesignHandler +
-  '\nCoupangAppTracking: ' + typeof CoupangAppTracking;
+const lines = [];
+const show = () => { out.textContent = lines.join(' | '); };
+window.__BRIDGE_CALLBACK = p => { lines.push('cb:' + p); show(); };
+lines.push('mH:' + typeof messageHandlers);
+lines.push('design:' + typeof eatsDesignHandler);
+lines.push('track:' + typeof CoupangAppTracking);
+show();
 setTimeout(() => {
-  try {
-    messageHandlers.deviceStatus('{"callback":"x"}');
-    out.textContent += '\ndeviceStatus() called';
-  } catch (e) {
-    out.textContent += '\nerror: ' + e;
-  }
+  try { messageHandlers.deviceStatus('{"callback":"x"}'); lines.push('deviceStatus called'); }
+  catch (e) { lines.push('err:' + e); }
+  show();
 }, 600);
 </script>
